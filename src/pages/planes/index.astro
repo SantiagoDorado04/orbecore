@@ -1,0 +1,128 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import { PRICING_TIERS, MARKETING_PLANS } from '@/data/pricing';
+import { PRICING_FAQ } from '@/data/faq';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Planes y precios de páginas web y software en Colombia | Orbecore"
+  description="Precios transparentes en pesos colombianos (COP): WhatsApp Vende desde $149.900, Web Esencial desde $690.000, Web Profesional desde $1.500.000 y Diagnóstico Digital."
+  ctaContext="Planes y precios"
+>
+  <section class="surface-dark pt-32 pb-16 border-b border-[var(--color-line)]">
+    <div class="wrap">
+      <Breadcrumbs items={[{ label: 'Planes y precios' }]} />
+
+      <div class="max-w-3xl space-y-4">
+        <p class="eyebrow">{'{ Transparencia comercial }'}</p>
+        <h1 class="display-h1">Planes y precios en Colombia</h1>
+        <p class="text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
+          Publicamos rangos reales en COP para que sepas desde el minuto uno qué incluye cada nivel, qué no incluye y cuánto tarda.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Escalera completa sobre fondo claro editorial -->
+  <section class="surface-ice section-py border-b border-[var(--color-line)]">
+    <div class="wrap space-y-16">
+      <div class="grid gap-6 md:grid-cols-2">
+        {PRICING_TIERS.map((tier) => (
+          <article
+            id={tier.id}
+            class:list={[
+              'card-line p-8 flex flex-col justify-between gap-6',
+              tier.featured ? 'border-[#2E78FF] shadow-[0_12px_36px_rgba(46,120,255,0.08)]' : '',
+            ]}
+          >
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="eyebrow">{tier.eyebrow}</p>
+                <span class="text-xs text-[var(--color-muted)]">{tier.deliveryTime}</span>
+              </div>
+
+              <div>
+                <h2 class="display-h3">{tier.name}</h2>
+                <p class="font-['Space_Grotesk_Variable',sans-serif] text-2xl font-bold text-[var(--color-text)] mt-2">
+                  {tier.price}
+                </p>
+                <p class="text-xs text-[var(--color-brand-soft)] font-medium mt-1">{tier.priceNote}</p>
+              </div>
+
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">{tier.summary}</p>
+
+              <div class="border-t border-[var(--color-line)] pt-4 space-y-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-text)]">Qué incluye</p>
+                <ul class="space-y-1.5 text-sm text-[var(--color-muted)]">
+                  {tier.includes.map((inc) => (
+                    <li class="flex items-start gap-2">
+                      <span class="text-[var(--color-brand-soft)] font-bold" aria-hidden="true">✓</span>
+                      <span>{inc}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <p class="text-xs font-semibold uppercase tracking-wider text-[var(--color-text)] pt-2">Qué no incluye</p>
+                <ul class="space-y-1.5 text-xs text-[var(--color-muted)]">
+                  {tier.excludes.map((exc) => (
+                    <li class="flex items-start gap-2">
+                      <span aria-hidden="true">—</span>
+                      <span>{exc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <a
+              href={tier.id === 'diagnostico-digital' || tier.id === 'software-ecosistema' ? '/asesoria/' : SITE.whatsappUrl(tier.ctaContext)}
+              target={tier.id === 'diagnostico-digital' || tier.id === 'software-ecosistema' ? undefined : '_blank'}
+              rel={tier.id === 'diagnostico-digital' || tier.id === 'software-ecosistema' ? undefined : 'noopener noreferrer'}
+              class:list={['btn w-full', tier.featured ? 'btn-primary' : 'btn-ghost']}
+            >
+              {tier.ctaLabel}
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <!-- Planes de marketing técnico -->
+      <div class="border-t border-[var(--color-line)] pt-14">
+        <div class="max-w-2xl mb-8">
+          <p class="eyebrow mb-2">{'{ Planes mensuales de marketing técnico }'}</p>
+          <h2 class="display-h2">Visibilidad y crecimiento medible</h2>
+          <p class="mt-2 text-sm text-[var(--color-muted)]">
+            Contrato mínimo de 3 meses. La pauta en Google Ads o Meta Ads se paga aparte directo a la plataforma.
+          </p>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          {MARKETING_PLANS.map((plan) => (
+            <div class="card-line p-7 flex flex-col justify-between gap-5">
+              <div>
+                <h3 class="display-h3 mb-2">{plan.name}</h3>
+                <p class="font-['Space_Grotesk_Variable',sans-serif] text-xl font-bold text-[var(--color-brand-soft)] mb-3">
+                  {plan.price}
+                </p>
+                <p class="text-sm text-[var(--color-muted)] leading-relaxed">{plan.desc}</p>
+              </div>
+              <a
+                href={SITE.whatsappUrl(`Marketing ${plan.name}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost w-full text-sm"
+              >
+                Consultar plan
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection eyebrow="{ Dudas de precios }" title="Preguntas sobre tarifas y pagos" items={PRICING_FAQ} surfaceClass="surface-white" />
+</BaseLayout>

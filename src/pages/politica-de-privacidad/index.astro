@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Política de Privacidad y Tratamiento de Datos | Orbecore"
+  description="Política de tratamiento de datos personales de Orbecore conforme a la Ley 1581 de 2012 de Colombia."
+>
+  <section class="surface-dark pt-32 pb-14 border-b border-[var(--color-line)]">
+    <div class="wrap max-w-3xl">
+      <Breadcrumbs items={[{ label: 'Política de privacidad' }]} />
+      <p class="eyebrow mb-4">{'{ Cumplimiento Ley 1581 de 2012 }'}</p>
+      <h1 class="display-h1">Política de Privacidad</h1>
+    </div>
+  </section>
+
+  <section class="surface-white section-py">
+    <div class="wrap max-w-3xl">
+      <div class="prose-orbe">
+        <p>
+          En cumplimiento de la <strong>Ley 1581 de 2012</strong> y sus decretos reglamentarios en Colombia, <strong>Orbecore</strong> informa a los titulares de datos personales cómo recolecta, usa y protege la información suministrada a través de este sitio web y sus canales de contacto.
+        </p>
+
+        <h2>1. Responsable del tratamiento</h2>
+        <ul>
+          <li><strong>Nombre comercial:</strong> Orbecore</li>
+          <li><strong>Correo electrónico:</strong> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li><strong>Teléfono / WhatsApp:</strong> {SITE.phone}</li>
+        </ul>
+
+        <h2>2. Finalidad de los datos recolectados</h2>
+        <p>Los datos de contacto proporcionados voluntariamente (nombre, teléfono/WhatsApp, empresa y descripción del requerimiento) se utilizan exclusivamente para:</p>
+        <ul>
+          <li>Responder consultas comerciales y entregar cotizaciones o diagnósticos solicitados.</li>
+          <li>Coordinar sesiones de trabajo y prestar los servicios contratados.</li>
+          <li>Gestionar la lista de espera del piloto Orbecore Control cuando el titular se postule voluntariamente.</li>
+        </ul>
+
+        <h2>3. Derechos del titular (Habeas Data)</h2>
+        <p>
+          Como titular puedes conocer, actualizar, rectificar y suprimir tus datos personales, o revocar la autorización otorgada enviando una solicitud al correo <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+
+        <h2>4. Cookies y analítica</h2>
+        <p>
+          Este sitio funciona de manera estática sin almacenamiento innecesario de cookies de seguimiento invasivo en el navegador.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

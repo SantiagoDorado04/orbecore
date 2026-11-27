@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Solicitud recibida | Orbecore"
+  description="Gracias por contactar a Orbecore. Te responderemos en menos de 24 horas hábiles."
+  noindex={true}
+>
+  <section class="pt-36 pb-28 text-center">
+    <div class="wrap max-w-xl space-y-6">
+      <p class="eyebrow justify-center">{'{ Confirmación }'}</p>
+      <h1 class="display-h1">¡Solicitud lista!</h1>
+      <p class="text-base text-[var(--color-muted)] leading-relaxed">
+        Si no se abrió la ventana de WhatsApp automáticamente, puedes continuar la conversación con el botón de abajo. Respondemos en menos de 24 horas hábiles.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+        <a href={SITE.whatsappUrl('Confirmación')} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Abrir WhatsApp
+        </a>
+        <a href="/" class="btn btn-ghost">Volver al inicio</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

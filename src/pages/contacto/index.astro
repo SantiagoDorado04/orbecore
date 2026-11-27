@@ -1,0 +1,65 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import ContactForm from '@/components/forms/ContactForm.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Contacto — Hablemos de tu proyecto | Orbecore"
+  description="Escríbenos por WhatsApp, correo o mediante el formulario breve. Respondemos en menos de 24 horas hábiles para evaluar tu proyecto."
+  ctaContext="Contacto"
+>
+  <section class="surface-dark pt-32 pb-14 border-b border-[var(--color-line)]">
+    <div class="wrap">
+      <Breadcrumbs items={[{ label: 'Contacto' }]} />
+      <p class="eyebrow mb-4">{'{ Contacto directo }'}</p>
+      <h1 class="display-h1 max-w-3xl">Cuéntanos qué necesita tu negocio</h1>
+    </div>
+  </section>
+
+  <section class="surface-ice section-py">
+    <div class="wrap">
+      <div class="grid gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-base text-[var(--color-muted)] leading-relaxed">
+            Completa el formulario breve y te enviaremos directo al canal de WhatsApp con tu información estructurada. Respondemos en menos de 24 horas hábiles.
+          </p>
+
+          <div class="card-line p-6 space-y-4 text-sm">
+            <div>
+              <p class="text-xs text-[var(--color-muted)]">WhatsApp directo (canal principal)</p>
+              <a href={SITE.whatsappUrl('Página de contacto')} target="_blank" rel="noopener noreferrer" class="font-semibold text-[var(--color-brand-soft)] hover:underline">
+                {SITE.phone} — Chatear ahora →
+              </a>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--color-muted)]">Correo electrónico</p>
+              <a href={`mailto:${SITE.email}`} class="font-semibold text-[var(--color-text)] hover:text-[var(--color-brand-soft)]">
+                {SITE.email}
+              </a>
+            </div>
+            <div>
+              <p class="text-xs text-[var(--color-muted)]">Horario y cobertura</p>
+              <p class="text-[var(--color-text)]">{SITE.hours}</p>
+              <p class="text-xs text-[var(--color-muted)] mt-0.5">Atención remota en toda Colombia y USA</p>
+            </div>
+          </div>
+
+          <a
+            href={SITE.whatsappUrl('Contacto directo')}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary w-full justify-center"
+          >
+            Escribir por WhatsApp (318 833 2243)
+          </a>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ContactForm context="Formulario de contacto" />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

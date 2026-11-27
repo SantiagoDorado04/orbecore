@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Términos y Condiciones de Servicio | Orbecore"
+  description="Condiciones generales de contratación, alcances, pagos, revisiones y propiedad intelectual de los servicios de Orbecore."
+>
+  <section class="surface-dark pt-32 pb-14 border-b border-[var(--color-line)]">
+    <div class="wrap max-w-3xl">
+      <Breadcrumbs items={[{ label: 'Términos y condiciones' }]} />
+      <p class="eyebrow mb-4">{'{ Condiciones comerciales }'}</p>
+      <h1 class="display-h1">Términos y Condiciones</h1>
+    </div>
+  </section>
+
+  <section class="surface-white section-py">
+    <div class="wrap max-w-3xl">
+      <div class="prose-orbe">
+        <h2>1. Alcance y cotizaciones</h2>
+        <p>
+          Los valores publicados en la sección de planes son tarifas base orientativas en pesos colombianos (COP). Todo proyecto formal inicia únicamente tras la aprobación por escrito de una propuesta detallada con entregables y cronograma.
+        </p>
+
+        <h2>2. Forma de pago</h2>
+        <ul>
+          <li>Servicios de entrada (WhatsApp Vende y Diagnóstico Digital): pago único previo a la ejecución.</li>
+          <li>Sitios web y software a medida: 50% de anticipo al iniciar y 50% contra entrega (o según hitos pactados por escrito).</li>
+        </ul>
+
+        <h2>3. Revisiones y cambios fuera de alcance</h2>
+        <p>
+          Cada entrega web incluye las rondas de revisión acordadas en la propuesta (máximo 2–3 rondas). Requerimientos nuevos fuera del alcance inicial se cotizan aparte por escrito.
+        </p>
+
+        <h2>4. Propiedad intelectual y activos</h2>
+        <p>
+          El dominio, cuentas de terceros y accesos contratados a nombre del cliente pertenecen al cliente. La titularidad de entregables y licencias de software a medida se estipula en el acuerdo particular de cada proyecto.
+        </p>
+
+        <h2>5. Contacto</h2>
+        <p>
+          Para consultas sobre estos términos escribe a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

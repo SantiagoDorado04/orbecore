@@ -1,0 +1,213 @@
+---
+// Interactive 5-question Digital Maturity Quiz (Level 0 of the offer ladder)
+---
+
+<div id="quiz-madurez" class="card-line p-6 sm:p-10">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--color-line)] pb-6 mb-6">
+    <div>
+      <p class="eyebrow mb-2">{'{ Test rápido · 2 min }'}</p>
+      <h3 class="display-h3">¿Qué necesita primero tu negocio?</h3>
+    </div>
+    <p id="quiz-step-label" class="text-xs font-medium text-[var(--color-muted)]">
+      Pregunta 1 de 5
+    </p>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="h-1 w-full rounded-full bg-white/10 mb-8 overflow-hidden" role="progressbar" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" id="quiz-progress-bar">
+    <div id="quiz-progress-fill" class="h-full bg-[var(--color-brand)] transition-all duration-200" style="width: 20%"></div>
+  </div>
+
+  <div id="quiz-stage" class="space-y-6">
+    <p id="quiz-question" class="font-['Space_Grotesk_Variable',sans-serif] text-xl font-semibold text-[var(--color-text)]"></p>
+    <div id="quiz-options" class="grid gap-3 sm:grid-cols-2"></div>
+    <div class="flex items-center justify-between pt-2">
+      <button id="quiz-prev" type="button" class="text-xs text-[var(--color-muted)] hover:text-[var(--color-text)] hidden">
+        ← Anterior
+      </button>
+    </div>
+  </div>
+
+  <div id="quiz-result" class="hidden space-y-6">
+    <div>
+      <p class="eyebrow mb-2">{'{ Recomendación personalizada }'}</p>
+      <h4 id="quiz-result-title" class="display-h3 mb-2"></h4>
+      <p id="quiz-result-desc" class="text-sm text-[var(--color-muted)] leading-relaxed"></p>
+      <p id="quiz-result-price" class="mt-3 text-sm font-semibold text-[var(--color-brand-soft)]"></p>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <a id="quiz-wa-cta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        Enviar resultado por WhatsApp
+      </a>
+      <a id="quiz-plan-cta" href="/planes/" class="btn btn-ghost">
+        Ver detalle del plan
+      </a>
+      <button id="quiz-reset" type="button" class="btn btn-ghost">
+        Repetir test
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: '1. ¿Cómo llegan hoy la mayoría de tus clientes?',
+      options: [
+        { label: 'Solo por WhatsApp o recomendaciones', score: 'whatsapp' },
+        { label: 'Por redes sociales, pero sin página web', score: 'web' },
+        { label: 'Ya tengo web, pero casi nadie escribe', score: 'seo' },
+        { label: 'Tengo clientes, pero el caos interno nos frena', score: 'software' },
+      ],
+    },
+    {
+      q: '2. ¿Dónde registras hoy ventas, citas o inventario?',
+      options: [
+        { label: 'Cuaderno o chats de WhatsApp', score: 'whatsapp' },
+        { label: 'Hojas de Excel compartidas', score: 'software' },
+        { label: 'Tengo un sistema viejo o lento', score: 'software' },
+        { label: 'Ya está ordenado, necesito más ventas', score: 'seo' },
+      ],
+    },
+    {
+      q: '3. ¿Qué pasa cuando un cliente te busca en Google?',
+      options: [
+        { label: 'No aparecemos todavía', score: 'web' },
+        { label: 'Aparece solo un perfil incompleto', score: 'seo' },
+        { label: 'Aparecemos, pero la web se ve vieja o lenta', score: 'web' },
+        { label: 'Buscamos automatizar operación interna', score: 'software' },
+      ],
+    },
+    {
+      q: '4. ¿Qué objetivo es más urgente en los próximos 60 días?',
+      options: [
+        { label: 'Ordenar WhatsApp y responder rápido', score: 'whatsapp' },
+        { label: 'Lanzar o renovar sitio web que venda', score: 'web' },
+        { label: 'Posicionarme mejor en Google local', score: 'seo' },
+        { label: 'Construir software o ecosistema completo', score: 'software' },
+      ],
+    },
+    {
+      q: '5. ¿Con qué presupuesto inicial te sientes cómodo para arrancar?',
+      options: [
+        { label: 'Paso inicial rápido ($150.000 – $300.000)', score: 'whatsapp' },
+        { label: 'Web profesional ($690.000 – $2.500.000)', score: 'web' },
+        { label: 'Plan mensual de visibilidad (desde $490.000/mes)', score: 'seo' },
+        { label: 'Proyecto a medida (+$4.500.000 por hitos)', score: 'software' },
+      ],
+    },
+  ];
+
+  const recommendations: Record<string, { title: string; desc: string; price: string; href: string }> = {
+    whatsapp: {
+      title: 'Punto de partida ideal: WhatsApp Vende',
+      desc: 'Antes de invertir en desarrollos complejos, ordena tu canal donde ya cierras ventas: catálogo, respuestas rápidas, etiquetas y enlace directo en 48 h.',
+      price: 'Desde $149.900 COP · Entrega en 48 h hábiles',
+      href: '/servicios/automatizacion-whatsapp/',
+    },
+    web: {
+      title: 'Punto de partida ideal: Web Esencial o Profesional',
+      desc: 'Necesitas una base propia y rápida que explique qué vendes en 10 segundos, aparezca en Google y lleve clientes listos a tu WhatsApp.',
+      price: 'Web Esencial desde $690.000 · Profesional desde $1.500.000 COP',
+      href: '/servicios/paginas-web/',
+    },
+    seo: {
+      title: 'Punto de partida ideal: Diagnóstico + Visibilidad Local',
+      desc: 'El reto no es existir sino aparecer primero y medir qué convierte. Empezamos auditando tu presencia y activando SEO local + Google Business Profile.',
+      price: 'Diagnóstico $290.000 (abonable) · Visibilidad Local desde $490.000/mes',
+      href: '/servicios/marketing-digital/',
+    },
+    software: {
+      title: 'Punto de partida ideal: Diagnóstico Digital para Software',
+      desc: 'Tu operación ya superó el Excel o herramientas sueltas. Un Diagnóstico de 90 min fija la arquitectura exacta y presupuesto por hitos antes de programar.',
+      price: 'Diagnóstico $290.000 (100% abonable a proyectos ≥ $1.500.000)',
+      href: '/asesoria/',
+    },
+  };
+
+  let idx = 0;
+  const answers: string[] = [];
+
+  const stepLabel = document.getElementById('quiz-step-label');
+  const progressBar = document.getElementById('quiz-progress-bar');
+  const progressFill = document.getElementById('quiz-progress-fill');
+  const questionEl = document.getElementById('quiz-question');
+  const optionsEl = document.getElementById('quiz-options');
+  const prevBtn = document.getElementById('quiz-prev');
+  const stageEl = document.getElementById('quiz-stage');
+  const resultEl = document.getElementById('quiz-result');
+  const resTitle = document.getElementById('quiz-result-title');
+  const resDesc = document.getElementById('quiz-result-desc');
+  const resPrice = document.getElementById('quiz-result-price');
+  const waCta = document.getElementById('quiz-wa-cta') as HTMLAnchorElement | null;
+  const planCta = document.getElementById('quiz-plan-cta') as HTMLAnchorElement | null;
+  const resetBtn = document.getElementById('quiz-reset');
+
+  const render = () => {
+    if (!questionEl || !optionsEl || !stepLabel || !progressFill || !progressBar || !prevBtn || !stageEl || !resultEl) return;
+
+    if (idx >= questions.length) {
+      stageEl.classList.add('hidden');
+      resultEl.classList.remove('hidden');
+      stepLabel.textContent = 'Resultado listo';
+      progressFill.style.width = '100%';
+      progressBar.setAttribute('aria-valuenow', '5');
+
+      const counts: Record<string, number> = { whatsapp: 0, web: 0, seo: 0, software: 0 };
+      answers.forEach((a) => {
+        counts[a] = (counts[a] || 0) + 1;
+      });
+      const winner = Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+      const rec = recommendations[winner];
+
+      if (resTitle) resTitle.textContent = rec.title;
+      if (resDesc) resDesc.textContent = rec.desc;
+      if (resPrice) resPrice.textContent = rec.price;
+      if (planCta) planCta.href = rec.href;
+      if (waCta) {
+        const msg = `Hola Orbecore, hice el Test de Madurez Digital y mi resultado fue: ${rec.title}. Quiero asesoría para iniciar.`;
+        waCta.href = `https://wa.me/573188332243?text=${encodeURIComponent(msg)}`;
+      }
+      return;
+    }
+
+    stageEl.classList.remove('hidden');
+    resultEl.classList.add('hidden');
+    const current = questions[idx];
+    stepLabel.textContent = `Pregunta ${idx + 1} de ${questions.length}`;
+    progressFill.style.width = `${((idx + 1) / questions.length) * 100}%`;
+    progressBar.setAttribute('aria-valuenow', String(idx + 1));
+    questionEl.textContent = current.q;
+    prevBtn.classList.toggle('hidden', idx === 0);
+
+    optionsEl.innerHTML = '';
+    current.options.forEach((opt) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'text-left p-4 rounded-xl border border-[var(--color-line)] bg-[var(--color-bg)] hover:border-[var(--color-brand)] hover:bg-[var(--color-surface-2)] transition-colors text-sm text-[var(--color-text)] min-h-11';
+      btn.textContent = opt.label;
+      btn.addEventListener('click', () => {
+        answers[idx] = opt.score;
+        idx += 1;
+        render();
+      });
+      optionsEl.appendChild(btn);
+    });
+  };
+
+  prevBtn?.addEventListener('click', () => {
+    if (idx > 0) {
+      idx -= 1;
+      render();
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    idx = 0;
+    answers.length = 0;
+    render();
+  });
+
+  render();
+</script>

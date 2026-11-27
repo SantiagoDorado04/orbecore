@@ -1,0 +1,176 @@
+---
+import { Image } from 'astro:assets';
+import isotipoImg from '@/assets/brand/orbecore-isotipo.png';
+import { NAV_MAIN } from '@/data/nav';
+
+const currentPath = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#070B16]/85 backdrop-blur-md transition-[background-color,border-color] duration-200"
+>
+  <div class="wrap flex h-[72px] items-center justify-between gap-4">
+    <!-- Horizontal brand lockup: isotipo + crisp typography -->
+    <a href="/" class="inline-flex shrink-0 items-center gap-2.5 group" aria-label="Orbecore — Ir al inicio">
+      <Image
+        src={isotipoImg}
+        alt=""
+        width={40}
+        height={40}
+        loading="eager"
+        fetchpriority="high"
+        class="h-9 w-9 object-contain transition-transform duration-200 group-hover:scale-105"
+      />
+      <span class="font-['Space_Grotesk_Variable',sans-serif] text-lg font-bold tracking-[0.06em] uppercase">
+        <span class="text-white">ORBE</span><span class="text-[#2E78FF]">CORE</span>
+      </span>
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden lg:block">
+      <ul class="flex items-center gap-7">
+        {NAV_MAIN.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'text-sm font-medium transition-colors py-1',
+                  active
+                    ? 'text-white border-b border-[#2E78FF]'
+                    : 'text-[#9AA5BE] hover:text-white',
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="/asesoria/" class="btn btn-primary hidden sm:inline-flex text-sm px-5 py-2.5">
+        Agendar diagnóstico
+      </a>
+
+      <button
+        id="mobile-menu-open"
+        type="button"
+        aria-label="Abrir menú"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        class="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 text-white hover:border-[#8CC0FF]"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Accessible native modal <dialog> drawer -->
+<dialog id="mobile-nav-drawer" class="nav-drawer" aria-label="Menú de navegación">
+  <div class="flex items-center justify-between border-b border-white/10 pb-4">
+    <a href="/" class="inline-flex items-center gap-2.5" aria-label="Orbecore — Ir al inicio">
+      <Image src={isotipoImg} alt="" width={32} height={32} class="h-8 w-8 object-contain" />
+      <span class="font-['Space_Grotesk_Variable',sans-serif] text-base font-bold tracking-[0.06em] uppercase">
+        <span class="text-white">ORBE</span><span class="text-[#2E78FF]">CORE</span>
+      </span>
+    </a>
+    <button
+      id="mobile-menu-close"
+      type="button"
+      autofocus
+      aria-label="Cerrar menú"
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-white/25 text-white"
+    >
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="18" y1="6" x2="6" y2="18" />
+        <line x1="6" y1="6" x2="18" y2="18" />
+      </svg>
+    </button>
+  </div>
+
+  <nav aria-label="Menú móvil" class="flex-1 overflow-y-auto">
+    <ul class="flex flex-col divide-y divide-white/10">
+      <li>
+        <a
+          href="/"
+          aria-current={currentPath === '/' ? 'page' : undefined}
+          class="drawer-link block py-4 font-['Space_Grotesk_Variable',sans-serif] text-xl font-semibold text-white hover:text-[#8CC0FF]"
+        >
+          Inicio
+        </a>
+      </li>
+      {NAV_MAIN.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class="drawer-link block py-4 font-['Space_Grotesk_Variable',sans-serif] text-xl font-semibold text-white hover:text-[#8CC0FF]"
+          >
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a
+          href="/contacto/"
+          aria-current={isActive('/contacto/') ? 'page' : undefined}
+          class="drawer-link block py-4 font-['Space_Grotesk_Variable',sans-serif] text-xl font-semibold text-white hover:text-[#8CC0FF]"
+        >
+          Contacto
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="border-t border-white/10 pt-4 flex flex-col gap-3">
+    <a href="/asesoria/" class="btn btn-primary w-full justify-center drawer-link">
+      Agendar diagnóstico
+    </a>
+    <a href="/planes/" class="btn w-full justify-center border border-white/25 text-white hover:border-[#8CC0FF] drawer-link">
+      Ver planes y precios
+    </a>
+  </div>
+</dialog>
+
+<script>
+  const openBtn = document.getElementById('mobile-menu-open');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-nav-drawer') as HTMLDialogElement | null;
+
+  if (drawer && openBtn && closeBtn) {
+    const closeDrawer = () => {
+      if (drawer.open) drawer.close();
+      openBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    openBtn.addEventListener('click', () => {
+      drawer.showModal();
+      openBtn.setAttribute('aria-expanded', 'true');
+    });
+
+    closeBtn.addEventListener('click', closeDrawer);
+
+    drawer.addEventListener('close', () => {
+      openBtn.setAttribute('aria-expanded', 'false');
+    });
+
+    drawer.addEventListener('click', (event) => {
+      if (event.target === drawer) closeDrawer();
+    });
+
+    drawer.querySelectorAll('.drawer-link').forEach((link) => {
+      link.addEventListener('click', closeDrawer);
+    });
+  }
+</script>

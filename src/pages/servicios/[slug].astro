@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import { SERVICES } from '@/data/services';
+import { SITE } from '@/data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+const { service } = Astro.props;
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.name,
+  description: service.quickAnswer,
+  provider: {
+    '@type': 'ProfessionalService',
+    name: SITE.name,
+    url: `${SITE.url}/`,
+  },
+  areaServed: 'Colombia',
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'COP',
+    description: service.priceFrom,
+  },
+};
+---
+
+<BaseLayout
+  title={`${service.name} en Colombia | Orbecore`}
+  description={`${service.shortDesc} ${service.priceFrom}. Respuesta en menos de 24 h hábiles.`}
+  ctaContext={service.name}
+>
+  <JsonLd schema={serviceSchema} />
+
+  <section class="surface-dark pt-32 pb-16 border-b border-[var(--color-line)]">
+    <div class="wrap max-w-4xl">
+      <Breadcrumbs
+        items={[
+          { label: 'Servicios', href: '/servicios/' },
+          { label: service.name },
+        ]}
+      />
+
+      <p class="eyebrow mb-4">{`{ ${service.eyebrow} }`}</p>
+      <h1 class="display-h1 mb-6">{service.headline}</h1>
+
+      <div class="card-line p-6 mb-8 border-[#2E78FF]/45">
+        <p class="text-sm sm:text-base text-[var(--color-text)] leading-relaxed">
+          {service.quickAnswer}
+        </p>
+        <p class="mt-3 text-sm font-semibold text-[var(--color-brand-soft)]">
+          Referencia de inversión: {service.priceFrom}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-3.5">
+        <a href="/asesoria/" class="btn btn-primary">Agendar diagnóstico</a>
+        <a href={SITE.whatsappUrl(service.name)} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          Escríbenos por WhatsApp
+        </a>
+        <a href="/planes/" class="btn btn-ghost">Ver planes y precios</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-ice section-py border-b border-[var(--color-line)]">
+    <div class="wrap max-w-4xl space-y-14">
+      <div class="grid gap-8 md:grid-cols-2">
+        <div class="card-line p-7">
+          <h2 class="display-h3 mb-3">¿Para quién es?</h2>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">{service.targetAudience}</p>
+        </div>
+        <div class="card-line p-7">
+          <h2 class="display-h3 mb-3">El problema que resuelve</h2>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">{service.problem}</p>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="display-h2 mb-6">Qué incluye</h2>
+        <ul class="grid gap-3 sm:grid-cols-2">
+          {service.includes.map((inc) => (
+            <li class="card-line p-5 text-sm text-[var(--color-text)] flex items-start gap-3">
+              <span class="text-[var(--color-brand-soft)] font-bold" aria-hidden="true">✓</span>
+              <span>{inc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="display-h2 mb-6">Cómo lo ejecutamos</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {service.process.map((p) => (
+            <div class="card-line p-6">
+              <h3 class="font-['Space_Grotesk_Variable',sans-serif] font-semibold text-base mb-2">{p.step}</h3>
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">{p.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="card-line p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <p class="eyebrow mb-1">{'{ Caso relacionado }'}</p>
+          <p class="text-base font-semibold text-[var(--color-text)]">{service.relatedCaseLabel}</p>
+        </div>
+        <a href={`/portafolio/${service.relatedCaseSlug}/`} class="btn btn-ghost shrink-0">
+          Ver caso →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection eyebrow="{ Dudas sobre este servicio }" title="Preguntas frecuentes" items={service.faqs} surfaceClass="surface-white" />
+</BaseLayout>

@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import { SITE } from '@/data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p) => !p.data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+
+const fmtDate = (date: Date) =>
+  date.toLocaleDateString('es-CO', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: d.title,
+  description: d.description,
+  datePublished: d.pubDate.toISOString(),
+  dateModified: (d.updatedDate ?? d.pubDate).toISOString(),
+  author: {
+    '@type': 'Person',
+    name: d.author,
+    jobTitle: d.authorRole,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: `${SITE.url}/`,
+  },
+};
+---
+
+<BaseLayout
+  title={`${d.title} | Blog Orbecore`}
+  description={d.description}
+  type="article"
+  ctaContext={`Blog: ${d.title}`}
+>
+  <JsonLd schema={articleSchema} />
+
+  <article>
+    <header class="surface-dark pt-32 pb-14 border-b border-[var(--color-line)]">
+      <div class="wrap max-w-3xl space-y-5">
+        <Breadcrumbs
+          items={[
+            { label: 'Blog', href: '/blog/' },
+            { label: d.title },
+          ]}
+        />
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-[var(--color-muted)]">
+          <span>Publicado: <time datetime={d.pubDate.toISOString()}>{fmtDate(d.pubDate)}</time></span>
+          {d.updatedDate && (
+            <span>· Actualizado: <time datetime={d.updatedDate.toISOString()}>{fmtDate(d.updatedDate)}</time></span>
+          )}
+        </div>
+
+        <h1 class="display-h1">{d.title}</h1>
+
+        <p class="text-sm text-[var(--color-brand-soft)] font-medium">
+          Por {d.author} — {d.authorRole}
+        </p>
+
+        <div class="card-line p-6 border-[#2E78FF]/45">
+          <p class="eyebrow mb-2">{'{ Respuesta rápida }'}</p>
+          <p class="text-sm sm:text-base text-[var(--color-text)] leading-relaxed">{d.quickAnswer}</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="surface-white section-py">
+      <div class="wrap max-w-3xl">
+        <div class="prose-orbe mb-14">
+          <Content />
+        </div>
+
+        <div class="card-line p-7 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <p class="font-['Space_Grotesk_Variable',sans-serif] text-lg font-bold">¿Aplicamos esto en tu negocio?</p>
+            <p class="text-sm text-[var(--color-muted)]">Revisa el servicio relacionado o agenda un diagnóstico.</p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href={d.relatedService} class="btn btn-ghost text-sm">Ver servicio</a>
+            <a href="/asesoria/" class="btn btn-primary text-sm">Agendar diagnóstico</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

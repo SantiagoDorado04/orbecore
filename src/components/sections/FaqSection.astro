@@ -1,0 +1,64 @@
+---
+import type { FaqItem } from '@/data/faq';
+import JsonLd from '@/components/seo/JsonLd.astro';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  items: FaqItem[];
+  withSchema?: boolean;
+  surfaceClass?: 'surface-white' | 'surface-ice' | 'surface-dark';
+}
+
+const {
+  eyebrow = '{ Preguntas frecuentes }',
+  title = 'Respuestas claras, sin letra pequeña',
+  items,
+  withSchema = true,
+  surfaceClass = 'surface-white',
+} = Astro.props;
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.a,
+    },
+  })),
+};
+---
+
+<section class:list={['section-py', surfaceClass]}>
+  <div class="wrap">
+    <div class="grid gap-12 lg:grid-cols-12">
+      <div class="lg:col-span-4 reveal">
+        <p class="eyebrow mb-4">{eyebrow}</p>
+        <h2 class="display-h2">{title}</h2>
+      </div>
+
+      <div class="lg:col-span-8 border-t border-[var(--color-line)]">
+        {items.map((item) => (
+          <details class="faq-item reveal">
+            <summary>
+              <span>{item.q}</span>
+              <span class="faq-plus" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6">
+                  <line x1="6" y1="1" x2="6" y2="11" />
+                  <line x1="1" y1="6" x2="11" y2="6" />
+                </svg>
+              </span>
+            </summary>
+            <div class="faq-body">
+              <p>{item.a}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+  {withSchema && <JsonLd schema={faqSchema} />}
+</section>

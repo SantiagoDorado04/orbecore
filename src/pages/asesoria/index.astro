@@ -1,0 +1,103 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumbs from '@/components/seo/Breadcrumbs.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import { SITE } from '@/data/site';
+
+const asesoriaFaqs = [
+  {
+    q: '¿Cómo se abona el valor si luego contrato un proyecto?',
+    a: 'Si contratas un proyecto de desarrollo web o software igual o superior a $1.500.000 COP dentro de los 15 días calendario siguientes a la entrega del informe, descontamos el 100% de los $290.000 del anticipo.',
+  },
+  {
+    q: '¿Qué pasa si solo quiero validar si trabajamos bien juntos antes de pagar?',
+    a: 'Antes del Diagnóstico Digital puedes agendar una llamada inicial de 15 minutos sin costo exclusivamente para calificar tu caso y confirmar si podemos ayudarte.',
+  },
+  {
+    q: '¿Qué recibo exactamente al finalizar la sesión de 90 minutos?',
+    a: 'En máximo 72 horas hábiles recibes un informe PDF de 8 a 12 páginas con la auditoría de tus canales actuales, 3 prioridades de mayor impacto y una hoja de ruta a 90 días con rangos de presupuesto.',
+  },
+];
+---
+
+<BaseLayout
+  title="Diagnóstico Digital para empresas ($290.000 COP) | Orbecore"
+  description="Sesión estratégica de 90 min + auditoría de web, Google y WhatsApp + informe PDF con hoja de ruta a 90 días. 100% abonable a tu proyecto."
+  ctaContext="Diagnóstico Digital"
+>
+  <section class="surface-dark pt-32 pb-16 border-b border-[var(--color-line)]">
+    <div class="wrap max-w-4xl">
+      <Breadcrumbs items={[{ label: 'Diagnóstico Digital' }]} />
+
+      <p class="eyebrow mb-4">{'{ Asesoría estratégica }'}</p>
+      <h1 class="display-h1 mb-6">Diagnóstico Digital: claridad técnica antes de invertir</h1>
+      <p class="text-base sm:text-lg text-[var(--color-muted)] leading-relaxed mb-8">
+        Auditamos tu presencia web, Google Business Profile, WhatsApp y procesos internos en una sesión de 90 minutos. Te entregamos un plan accionable a 90 días por <strong class="text-white">$290.000 COP</strong> — <strong class="text-[#8CC0FF]">100% abonables</strong> si ejecutas un proyecto ≥ $1.500.000 en 15 días.
+      </p>
+
+      <div class="flex flex-wrap gap-3.5">
+        <a href={SITE.whatsappUrl('Reservar Diagnóstico Digital ($290.000)')} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          Reservar Diagnóstico ($290.000)
+        </a>
+        <a href={SITE.whatsappUrl('Llamada de calificación 15 min')} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          Pedir llamada previa de 15 min
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="surface-ice section-py border-b border-[var(--color-line)]">
+    <div class="wrap max-w-4xl space-y-12">
+      <div>
+        <h2 class="display-h2 mb-6">Qué incluye exactamente</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {[
+            'Cuestionario previo de 15 preguntas sobre ventas y operación',
+            'Sesión en vivo de 90 minutos por videollamada con el equipo técnico',
+            'Auditoría de sitio web, Google Business Profile, WhatsApp y flujos manuales',
+            'Informe PDF de 8–12 páginas con 3 prioridades y hoja de ruta a 90 días',
+          ].map((item) => (
+            <div class="card-line p-5 text-sm flex items-start gap-3">
+              <span class="text-[var(--color-brand-soft)] font-bold" aria-hidden="true">✓</span>
+              <span>{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <h2 class="display-h2 mb-6">Cómo funciona en 3 pasos</h2>
+        <div class="bento-grid">
+          <div class="bento-item col-span-12 md:col-span-4">
+            <p class="text-xs font-semibold text-[var(--color-brand-soft)] mb-2">PASO 01</p>
+            <h3 class="display-h3 mb-2">Reserva y cuestionario</h3>
+            <p class="text-sm text-[var(--color-muted)]">Coordinamos horario por WhatsApp, realizas el pago y respondes el cuestionario previo.</p>
+          </div>
+          <div class="bento-item col-span-12 md:col-span-4">
+            <p class="text-xs font-semibold text-[var(--color-brand-soft)] mb-2">PASO 02</p>
+            <h3 class="display-h3 mb-2">Sesión de 90 minutos</h3>
+            <p class="text-sm text-[var(--color-muted)]">Revisamos tus canales, identificamos cuellos de botella y definimos prioridades reales.</p>
+          </div>
+          <div class="bento-item col-span-12 md:col-span-4">
+            <p class="text-xs font-semibold text-[var(--color-brand-soft)] mb-2">PASO 03</p>
+            <h3 class="display-h3 mb-2">Informe PDF + Garantía</h3>
+            <p class="text-sm text-[var(--color-muted)]">Recibes el PDF en 72 h con presupuesto orientativo y bono del 100% por 15 días.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-line p-7 bg-[var(--color-brand-dim)] border-[#2E78FF]/40">
+        <p class="eyebrow mb-2">{'{ Empresas de 5+ empleados }'}</p>
+        <h2 class="display-h3 mb-2">Hoja de Ruta de Automatización ($890.000 – $1.500.000 COP)</h2>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-4">
+          Para operaciones más complejas: taller de procesos con tu equipo, diagramas de flujo, estimación de ahorro operativo y cotización por hitos de software a medida.
+        </p>
+        <a href={SITE.whatsappUrl('Hoja de Ruta de Automatización')} target="_blank" rel="noopener noreferrer" class="btn btn-ghost text-sm">
+          Consultar taller empresarial
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <FaqSection eyebrow="{ Dudas frecuentes }" title="Sobre el Diagnóstico Digital" items={asesoriaFaqs} surfaceClass="surface-white" />
+</BaseLayout>

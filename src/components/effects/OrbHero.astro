@@ -1,0 +1,208 @@
+---
+import { Image } from 'astro:assets';
+import isotipoImg from '@/assets/brand/orbecore-isotipo.png';
+---
+
+<div class="orb-stage relative mx-auto aspect-square w-full max-w-[260px] sm:max-w-[340px] lg:max-w-[420px] select-none" aria-hidden="true">
+  <!-- Ambient single-accent radial light -->
+  <div class="orb-glow"></div>
+
+  <!-- Base CSS/SVG orbital architecture (0 JS required) -->
+  <svg class="orb-svg absolute inset-0 h-full w-full" viewBox="0 0 400 400" fill="none">
+    <circle cx="200" cy="200" r="172" stroke="rgba(46,120,255,0.14)" stroke-width="1" />
+    <circle cx="200" cy="200" r="134" stroke="rgba(140,192,255,0.16)" stroke-width="1" stroke-dasharray="4 8" />
+    <circle cx="200" cy="200" r="96" stroke="rgba(46,120,255,0.22)" stroke-width="1" />
+  </svg>
+
+  <!-- Subtle rotating orbital nodes -->
+  <div class="orb-orbit orb-orbit-1">
+    <span class="orb-node"></span>
+  </div>
+  <div class="orb-orbit orb-orbit-2">
+    <span class="orb-node orb-node-soft"></span>
+  </div>
+
+  <!-- Progressive enhancement: 2D particle sphere (< 2 KB, pauses offscreen, disabled on reduced-motion / saveData) -->
+  <canvas id="orbe-canvas" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+
+  <!-- Central brand isotipo -->
+  <div class="relative z-10 flex h-full w-full items-center justify-center">
+    <div class="orb-core-frame">
+      <Image
+        src={isotipoImg}
+        alt=""
+        width={180}
+        height={180}
+        loading="eager"
+        fetchpriority="high"
+        class="h-28 w-28 sm:h-36 sm:w-36 object-contain drop-shadow-[0_0_32px_rgba(46,120,255,0.38)]"
+      />
+    </div>
+  </div>
+</div>
+
+<style>
+  .orb-stage {
+    display: grid;
+    place-items: center;
+  }
+  .orb-glow {
+    position: absolute;
+    inset: 14%;
+    border-radius: 9999px;
+    background: radial-gradient(circle, rgba(46, 120, 255, 0.24) 0%, rgba(46, 120, 255, 0.05) 55%, transparent 72%);
+    filter: blur(18px);
+  }
+  .orb-orbit {
+    position: absolute;
+    inset: 7%;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+  .orb-orbit-2 {
+    inset: 16.5%;
+  }
+  .orb-node {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    translate: -50% -50%;
+    border-radius: 9999px;
+    background: #2e78ff;
+    box-shadow: 0 0 12px #2e78ff;
+  }
+  .orb-node-soft {
+    top: auto;
+    bottom: 0;
+    translate: -50% 50%;
+    background: #8cc0ff;
+    box-shadow: 0 0 10px #8cc0ff;
+  }
+  .orb-core-frame {
+    border-radius: 9999px;
+    padding: 0.75rem;
+    background: radial-gradient(circle, rgba(16, 23, 43, 0.7) 0%, transparent 72%);
+  }
+
+  @keyframes orbe-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .orb-orbit-1 {
+      animation: orbe-spin 26s linear infinite;
+    }
+    .orb-orbit-2 {
+      animation: orbe-spin 36s linear infinite reverse;
+    }
+  }
+</style>
+
+<script>
+  const initOrb = () => {
+    const canvas = document.getElementById('orbe-canvas') as HTMLCanvasElement | null;
+    if (!canvas) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (reduced || saveData) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const COUNT = 110;
+    const pts = Array.from({ length: COUNT }, (_, i) => {
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / COUNT);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      return {
+        x: Math.cos(theta) * Math.sin(phi),
+        y: Math.sin(theta) * Math.sin(phi),
+        z: Math.cos(phi),
+      };
+    });
+
+    let width = 0;
+    let height = 0;
+    let angle = 0;
+    let mx = 0;
+    let my = 0;
+    let visible = true;
+    let raf = 0;
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        mx = (e.clientX / window.innerWidth - 0.5) * 0.35;
+        my = (e.clientY / window.innerHeight - 0.5) * 0.35;
+      },
+      { passive: true },
+    );
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        visible = entries[0]?.isIntersecting ?? false;
+        if (visible && !raf) tick();
+      },
+      { threshold: 0.05 },
+    );
+    io.observe(canvas);
+
+    const tick = () => {
+      if (!visible) {
+        raf = 0;
+        return;
+      }
+      ctx.clearRect(0, 0, width, height);
+      angle += 0.0035;
+      const ry = angle + mx;
+      const rx = 0.25 + my;
+      const cosY = Math.cos(ry);
+      const sinY = Math.sin(ry);
+      const cosX = Math.cos(rx);
+      const sinX = Math.sin(rx);
+      const radius = Math.min(width, height) * 0.42;
+      const cx = width / 2;
+      const cy = height / 2;
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        const x1 = p.x * cosY - p.z * sinY;
+        const z1 = p.z * cosY + p.x * sinY;
+        const y2 = p.y * cosX - z1 * sinX;
+        const z2 = z1 * cosX + p.y * sinX;
+        const scale = 2.2 / (2.6 - z2);
+        const px = cx + x1 * radius * scale;
+        const py = cy + y2 * radius * scale;
+        const alpha = Math.max(0.08, Math.min(0.65, (z2 + 1) * 0.28));
+        ctx.fillStyle = z2 > 0 ? `rgba(140,192,255,${alpha})` : `rgba(46,120,255,${alpha * 0.7})`;
+        ctx.beginPath();
+        ctx.arc(px, py, z2 > 0 ? 1.55 : 1.05, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    tick();
+  };
+
+  if ('requestIdleCallback' in window) {
+    (window as Window & { requestIdleCallback: (cb: () => void) => void }).requestIdleCallback(initOrb);
+  } else {
+    setTimeout(initOrb, 150);
+  }
+</script>

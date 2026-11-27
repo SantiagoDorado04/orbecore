@@ -1,0 +1,491 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import OrbHero from '@/components/effects/OrbHero.astro';
+import EcosystemDiagram from '@/components/sections/EcosystemDiagram.astro';
+import Quiz from '@/components/forms/Quiz.astro';
+import FaqSection from '@/components/sections/FaqSection.astro';
+import JsonLd from '@/components/seo/JsonLd.astro';
+import senaLogo from '@/assets/portfolio/sena-logo.png';
+import beeLogo from '@/assets/portfolio/bee-languages-logo.png';
+import marianaLogo from '@/assets/portfolio/universidad-mariana-logo.png';
+import doradalLogo from '@/assets/portfolio/el-doradal-logo.webp';
+import cleanLogo from '@/assets/portfolio/clean-usa-logo.png';
+import { SITE } from '@/data/site';
+import { HOME_FAQ } from '@/data/faq';
+
+const allCases = await getCollection('portfolio', (entry) => entry.data.permissionToPublish && !entry.data.draft);
+const featuredCases = allCases
+  .filter((c) => c.data.featured)
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 3);
+
+const orgSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    description: SITE.description,
+    url: `${SITE.url}/`,
+    image: `${SITE.url}${SITE.ogImage}`,
+    email: SITE.email,
+    telephone: SITE.phone,
+    areaServed: [{ '@type': 'Country', name: 'Colombia' }],
+    sameAs: SITE.sameAs,
+    knowsAbout: [
+      'Desarrollo de software a medida',
+      'Diseño web',
+      'Automatización de procesos',
+      'SEO local',
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    url: `${SITE.url}/`,
+    name: SITE.name,
+    inLanguage: 'es-CO',
+  },
+];
+---
+
+<BaseLayout
+  title="Orbecore — Tu negocio, ordenado y vendiendo en digital"
+  description="Estudio de desarrollo en Colombia. Sitios web que venden, software a medida y automatización para pymes. Respuesta en 24 h hábiles."
+  ctaContext="Inicio"
+>
+  <JsonLd schema={orgSchema} />
+
+  <!-- ==================== 1. HERO (DARK FUTURISTIC) ==================== -->
+  <section class="surface-dark relative overflow-hidden pt-24 pb-14 sm:pt-36 sm:pb-28">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[min(920px,100%)] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(46,120,255,0.16)_0%,transparent_70%)]"
+    ></div>
+
+    <div class="wrap relative">
+      <div class="grid items-center gap-8 lg:gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-7 min-w-0">
+          <p class="eyebrow">{'{ Orbecore · Estudio digital en Colombia }'}</p>
+
+          <h1 class="display-h1">
+            Tu negocio,<br />
+            <span class="text-[#2E78FF]">ordenado y vendiendo</span><br />
+            en digital.
+          </h1>
+
+          <p class="max-w-xl text-base sm:text-lg text-[var(--color-muted)] leading-relaxed">
+            {SITE.subtitle}
+          </p>
+
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
+            <a href="/asesoria/" class="btn btn-primary w-full sm:w-auto">
+              Agendar diagnóstico
+            </a>
+            <a href="/planes/" class="btn btn-ghost w-full sm:w-auto">
+              Ver planes y precios
+            </a>
+          </div>
+
+          <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-[var(--color-muted)]">
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+              Clientes en Colombia y USA
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#2E78FF]" aria-hidden="true"></span>
+              Respuesta en 24 h hábiles
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#8CC0FF]" aria-hidden="true"></span>
+              Alcance y precio claros
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 min-w-0">
+          <OrbHero />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. PRUEBA SOCIAL (WHITE EDITORIAL) ==================== -->
+  <section class="surface-white border-y border-[var(--color-line)] py-8 sm:py-9">
+    <div class="wrap flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-muted)] shrink-0">
+        Experiencia en proyectos para
+      </p>
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-x-6 sm:gap-x-8 gap-y-4 text-xs sm:text-sm font-semibold text-[var(--color-text)]">
+        <span class="inline-flex items-center gap-2.5 min-w-0">
+          <Image src={senaLogo} alt="SENA Regional Nariño" width={28} height={28} class="h-6 w-6 sm:h-7 sm:w-7 shrink-0 object-contain" />
+          <span class="truncate">SENA Regional Nariño</span>
+        </span>
+        <span class="inline-flex items-center gap-2.5 min-w-0">
+          <Image src={beeLogo} alt="Bee Languages Academy" width={54} height={24} class="h-5 sm:h-6 w-auto shrink-0 object-contain" />
+          <span>Bee Languages</span>
+        </span>
+        <span class="inline-flex items-center gap-2.5 min-w-0">
+          <Image src={marianaLogo} alt="Universidad Mariana" width={56} height={28} class="h-6 sm:h-7 w-auto shrink-0 object-contain" />
+          <span class="truncate">Universidad Mariana</span>
+        </span>
+        <span class="inline-flex items-center gap-2.5 min-w-0">
+          <Image src={doradalLogo} alt="El Doradal Snacks" width={36} height={36} class="h-7 w-7 sm:h-8 sm:w-8 shrink-0 object-contain" />
+          <span>El Doradal Snacks</span>
+        </span>
+        <span class="inline-flex items-center gap-2.5 min-w-0 col-span-2 sm:col-span-1">
+          <Image src={cleanLogo} alt="CLEAN USA" width={72} height={22} class="h-4 sm:h-5 w-auto shrink-0 object-contain" />
+          <span>CLEAN USA (NY)</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PROBLEMA -> SOLUCIÓN (ICE LIGHT) ==================== -->
+  <section class="surface-ice section-py">
+    <div class="wrap">
+      <div class="max-w-2xl mb-14 reveal">
+        <p class="eyebrow mb-3">{'{ Diagnóstico rápido }'}</p>
+        <h2 class="display-h2">3 señales de que tu negocio necesita digitalizarse</h2>
+      </div>
+
+      <div class="grid gap-10 md:grid-cols-3 border-t border-[var(--color-line)] pt-10">
+        <article class="space-y-3 reveal">
+          <p class="font-mono text-xs font-semibold text-[var(--color-brand-soft)]">01 // OPERACIÓN</p>
+          <h3 class="display-h3">Ventas e inventario en Excel o cuaderno</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+            Reemplazamos archivos lentos y duplicados con software a medida: inventarios, trazabilidad y reportes claros desde un solo panel.
+          </p>
+        </article>
+
+        <article class="space-y-3 reveal">
+          <p class="font-mono text-xs font-semibold text-[var(--color-brand-soft)]">02 // VISIBILIDAD</p>
+          <h3 class="display-h3">Tus clientes no te encuentran en Google</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+            Construimos sitios web rápidos, minimalistas y optimizados para SEO local en Colombia para captar búsquedas con intención de compra.
+          </p>
+        </article>
+
+        <article class="space-y-3 reveal">
+          <p class="font-mono text-xs font-semibold text-[var(--color-brand-soft)]">03 // ATENCIÓN</p>
+          <h3 class="display-h3">Pierdes pedidos y chats en WhatsApp</h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+            Estructuramos catálogo, respuestas rápidas, etiquetas y flujos conectados a tu web para responder al instante y cerrar más ventas.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SERVICIOS + ECOSISTEMA (DARK) ==================== -->
+  <section id="servicios" class="surface-dark section-py border-y border-[var(--color-line)]">
+    <div class="wrap">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-14 reveal">
+        <div class="max-w-xl">
+          <p class="eyebrow mb-3">{'{ Servicios }'}</p>
+          <h2 class="display-h2">Tecnología conectada a tus ventas</h2>
+        </div>
+        <a href="/servicios/" class="btn btn-ghost self-start">Explorar servicios</a>
+      </div>
+
+      <div class="bento-grid">
+        <a href="/servicios/paginas-web/" class="bento-item col-span-12 lg:col-span-7 block group reveal">
+          <p class="eyebrow mb-3">01 · Sitios Web</p>
+          <h3 class="display-h3 mb-3 group-hover:text-[var(--color-brand-soft)] transition-colors">
+            Páginas web que convierten visitas en clientes
+          </h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed max-w-xl mb-5">
+            Arquitectura estática ultra rápida, SEO local desde el día 1 y conversión directa hacia WhatsApp o agenda. Desde <strong class="text-[var(--color-text)]">$690.000 COP</strong>.
+          </p>
+          <span class="text-xs font-semibold text-[var(--color-brand-soft)]">Ver alcance →</span>
+        </a>
+
+        <a href="/servicios/software-a-medida/" class="bento-item col-span-12 lg:col-span-5 block group reveal">
+          <p class="eyebrow mb-3">02 · Software</p>
+          <h3 class="display-h3 mb-3 group-hover:text-[var(--color-brand-soft)] transition-colors">
+            Software a medida
+          </h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-5">
+            Sistemas internos de inventario, ventas, plataformas educativas y apps multiplataforma. Desde <strong class="text-[var(--color-text)]">$4.500.000 COP</strong> por hitos.
+          </p>
+          <span class="text-xs font-semibold text-[var(--color-brand-soft)]">Ver alcance →</span>
+        </a>
+
+        <a href="/servicios/automatizacion-whatsapp/" class="bento-item col-span-12 md:col-span-6 lg:col-span-4 block group reveal">
+          <p class="eyebrow mb-3">03 · WhatsApp</p>
+          <h3 class="display-h3 mb-3 group-hover:text-[var(--color-brand-soft)] transition-colors">
+            WhatsApp Vende
+          </h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-5">
+            Catálogo, bienvenida, respuestas rápidas y etiquetas listas en 48 h hábiles. <strong class="text-[var(--color-text)]">$149.900 COP</strong>.
+          </p>
+          <span class="text-xs font-semibold text-[var(--color-brand-soft)]">Ver detalle →</span>
+        </a>
+
+        <a href="/servicios/marketing-digital/" class="bento-item col-span-12 md:col-span-6 lg:col-span-4 block group reveal">
+          <p class="eyebrow mb-3">04 · Visibilidad</p>
+          <h3 class="display-h3 mb-3 group-hover:text-[var(--color-brand-soft)] transition-colors">
+            Marketing técnico y SEO
+          </h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-5">
+            Google Business Profile, SEO local, analítica de eventos y contenido medible. Desde <strong class="text-[var(--color-text)]">$490.000 /mes</strong>.
+          </p>
+          <span class="text-xs font-semibold text-[var(--color-brand-soft)]">Ver detalle →</span>
+        </a>
+
+        <a href="/servicios/ecosistema-digital/" class="bento-item col-span-12 lg:col-span-4 block group bg-[var(--color-brand-dim)] reveal">
+          <p class="eyebrow mb-3">05 · Diferenciador</p>
+          <h3 class="display-h3 mb-3 group-hover:text-[var(--color-brand-soft)] transition-colors">
+            Ecosistema Digital Integral
+          </h3>
+          <p class="text-sm text-[var(--color-muted)] leading-relaxed mb-5">
+            Web + software + WhatsApp + medición funcionando como un solo sistema. Desde <strong class="text-[var(--color-text)]">$6.000.000 COP</strong>.
+          </p>
+          <span class="text-xs font-semibold text-[var(--color-brand-soft)]">Ver ecosistema →</span>
+        </a>
+      </div>
+
+      <EcosystemDiagram />
+    </div>
+  </section>
+
+  <!-- ==================== 5. PUNTO DE PARTIDA + PROCESO (WHITE) ==================== -->
+  <section class="surface-white section-py">
+    <div class="wrap space-y-20">
+      <div>
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="eyebrow mb-3">{'{ Escalera de ofertas }'}</p>
+          <h2 class="display-h2">Elige tu punto de partida</h2>
+          <p class="mt-3 text-base text-[var(--color-muted)]">
+            Precios transparentes desde el inicio. Empieza por el paso que mayor retorno te dé hoy.
+          </p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-3">
+          <article class="card-line p-7 flex flex-col justify-between gap-6 reveal">
+            <div>
+              <p class="eyebrow mb-2">Nivel 1 · 48 h</p>
+              <h3 class="display-h3 mb-1">WhatsApp Vende</h3>
+              <p class="font-['Space_Grotesk_Variable',sans-serif] text-2xl font-bold text-[var(--color-text)] mt-3 mb-4">
+                $149.900 <span class="text-xs font-normal text-[var(--color-muted)]">COP</span>
+              </p>
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+                Perfil Business, catálogo inicial, bienvenida, ausencia, etiquetas, enlace prellenado y QR.
+              </p>
+            </div>
+            <a href="/planes/#whatsapp-vende" class="btn btn-ghost w-full">Ver qué incluye</a>
+          </article>
+
+          <article class="card-line p-7 flex flex-col justify-between gap-6 border-[#2E78FF] shadow-[0_12px_36px_rgba(46,120,255,0.08)] reveal">
+            <div>
+              <p class="eyebrow mb-2">Nivel 2 · Recomendado</p>
+              <h3 class="display-h3 mb-1">Web Esencial o Profesional</h3>
+              <p class="font-['Space_Grotesk_Variable',sans-serif] text-2xl font-bold text-[var(--color-text)] mt-3 mb-4">
+                Desde $690.000 <span class="text-xs font-normal text-[var(--color-muted)]">COP</span>
+              </p>
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+                Sitio rápido y minimalista optimizado para aparecer en Google y convertir visitas en clientes.
+              </p>
+            </div>
+            <a href="/planes/" class="btn btn-primary w-full">Comparar planes web</a>
+          </article>
+
+          <article class="card-line p-7 flex flex-col justify-between gap-6 reveal">
+            <div>
+              <p class="eyebrow mb-2">Nivel 3 · Estrategia</p>
+              <h3 class="display-h3 mb-1">Diagnóstico Digital</h3>
+              <p class="font-['Space_Grotesk_Variable',sans-serif] text-2xl font-bold text-[var(--color-text)] mt-3 mb-4">
+                $290.000 <span class="text-xs font-normal text-[var(--color-muted)]">COP</span>
+              </p>
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">
+                Sesión de 90 min + informe PDF con hoja de ruta a 90 días. <strong class="text-[var(--color-text)]">100% abonable</strong> a proyectos ≥ $1.5M.
+              </p>
+            </div>
+            <a href="/asesoria/" class="btn btn-ghost w-full">Conocer el Diagnóstico</a>
+          </article>
+        </div>
+      </div>
+
+      <!-- 4-step editorial timeline (sin cajas repetitivas) -->
+      <div class="border-t border-[var(--color-line)] pt-16">
+        <div class="max-w-2xl mb-12 reveal">
+          <p class="eyebrow mb-3">{'{ Metodología }'}</p>
+          <h2 class="display-h2">De la idea a los resultados en 4 pasos</h2>
+        </div>
+
+        <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            {
+              n: '01',
+              t: 'Diagnóstico',
+              d: 'Llamada de calificación de 15 min o Diagnóstico Digital de 90 min para entender tu operación.',
+            },
+            {
+              n: '02',
+              t: 'Propuesta escrita',
+              d: 'Alcance cerrado, entregables, cronograma y precio transparente antes de empezar.',
+            },
+            {
+              n: '03',
+              t: 'Entregas semanales',
+              d: 'Construimos por etapas visibles cada semana para que revises avances reales.',
+            },
+            {
+              n: '04',
+              t: 'Lanzamiento y soporte',
+              d: 'Publicamos con analítica, capacitación incluida y plan opcional Cuidado Web.',
+            },
+          ].map((step) => (
+            <li class="border-t-2 border-[var(--color-brand)]/40 pt-5 space-y-2 reveal">
+              <p class="font-mono text-xs font-bold text-[var(--color-brand-soft)]">{step.n}</p>
+              <h3 class="display-h3">{step.t}</h3>
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">{step.d}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. CASOS DESTACADOS (ICE LIGHT) ==================== -->
+  <section id="portafolio" class="surface-ice section-py border-t border-[var(--color-line)]">
+    <div class="wrap">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-14 reveal">
+        <div class="max-w-xl">
+          <p class="eyebrow mb-3">{'{ Portafolio }'}</p>
+          <h2 class="display-h2">Proyectos reales en producción</h2>
+        </div>
+        <a href="/portafolio/" class="btn btn-ghost self-start">Ver todos los casos</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {featuredCases.map((item) => (
+          <a href={`/portafolio/${item.id}/`} class="card-line p-6 flex flex-col justify-between gap-5 group reveal">
+            <div class="space-y-4">
+              <!-- Minimalist CSS Device Preview Frame -->
+              <div class="device-frame">
+                <div class="device-frame-bar">
+                  <span class="device-dot" aria-hidden="true"></span>
+                  <span class="device-dot" aria-hidden="true"></span>
+                  <span class="device-dot" aria-hidden="true"></span>
+                  <span class="ml-auto font-mono text-[10px] text-[var(--color-muted)]">{item.data.year}</span>
+                </div>
+                <div class="p-4 flex items-center justify-between gap-3">
+                  {item.data.logo ? (
+                    <Image
+                      src={item.data.logo}
+                      alt={`Logo de ${item.data.client}`}
+                      width={72}
+                      height={36}
+                      loading="lazy"
+                      class="h-9 w-auto max-w-[96px] object-contain"
+                    />
+                  ) : (
+                    <span class="font-['Space_Grotesk_Variable',sans-serif] text-sm font-bold text-[var(--color-text)]">
+                      {item.data.client}
+                    </span>
+                  )}
+                  {item.data.metrics[0] && (
+                    <span class="text-right">
+                      <span class="block font-['Space_Grotesk_Variable',sans-serif] text-sm font-bold text-[var(--color-brand-soft)]">
+                        {item.data.metrics[0].value}
+                      </span>
+                      <span class="block text-[10px] text-[var(--color-muted)]">
+                        {item.data.metrics[0].label}
+                      </span>
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div>
+                <p class="text-xs font-semibold text-[var(--color-brand-soft)] mb-1">{item.data.client}</p>
+                <h3 class="display-h3 group-hover:text-[var(--color-brand-soft)] transition-colors">
+                  {item.data.title}
+                </h3>
+              </div>
+              <p class="text-sm text-[var(--color-muted)] leading-relaxed">{item.data.summary}</p>
+            </div>
+            <span class="text-xs font-semibold text-[var(--color-brand-soft)]">Leer caso completo →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. TEST DE MADUREZ (DARK INTERACTIVE) ==================== -->
+  <section class="surface-dark section-py border-y border-[var(--color-line)]">
+    <div class="wrap max-w-4xl">
+      <div class="reveal">
+        <Quiz />
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. EQUIPO COMPACTO (WHITE) ==================== -->
+  <section class="surface-white section-py border-b border-[var(--color-line)]">
+    <div class="wrap">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-14 reveal">
+        <div class="max-w-xl">
+          <p class="eyebrow mb-3">{'{ Equipo }'}</p>
+          <h2 class="display-h2">Ingeniería directa, sin intermediarios</h2>
+        </div>
+        <a href="/nosotros/" class="btn btn-ghost self-start">Sobre nosotros</a>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        {SITE.team.map((member) => (
+          <article class="card-line p-6 flex items-start gap-4 reveal">
+            <Image
+              src={member.photo}
+              alt={member.photoAlt}
+              width={72}
+              height={72}
+              loading="lazy"
+              class="h-16 w-16 shrink-0 rounded-full object-cover object-top border border-[var(--color-line-strong)]"
+            />
+            <div>
+              <h3 class="font-['Space_Grotesk_Variable',sans-serif] text-base font-bold">{member.name}</h3>
+              <p class="text-xs font-medium text-[var(--color-brand-soft)] mb-2">{member.role}</p>
+              <p class="text-xs text-[var(--color-muted)] leading-relaxed mb-2">
+                {member.skills[0]}
+              </p>
+              <p class="text-[11px] font-medium text-[var(--color-text)]/80 leading-relaxed">
+                {member.stack.slice(0, 6).join(' · ')}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FAQ (ICE LIGHT) ==================== -->
+  <FaqSection items={HOME_FAQ} surfaceClass="surface-ice" />
+
+  <!-- ==================== 10. CTA FINAL (DARK) ==================== -->
+  <section class="surface-dark section-py text-center relative overflow-hidden border-t border-[var(--color-line)]">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/2 left-1/2 h-[340px] w-[min(700px,100%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(46,120,255,0.14)_0%,transparent_70%)]"
+    ></div>
+
+    <div class="wrap relative max-w-3xl space-y-6 reveal">
+      <p class="eyebrow justify-center">{'{ Da el primer paso }'}</p>
+      <h2 class="display-h2">
+        Cada semana sin presencia digital es una semana de ventas que se van con tu competencia.
+      </h2>
+      <p class="text-base text-[var(--color-muted)] max-w-xl mx-auto">
+        Agenda tu Diagnóstico Digital o escríbenos por WhatsApp para evaluar tu proyecto en menos de 24 horas hábiles.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+        <a href="/asesoria/" class="btn btn-primary">Agendar diagnóstico</a>
+        <a href={SITE.whatsappUrl('CTA final inicio')} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          Escríbenos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="404 — Página no encontrada | Orbecore"
+  description="La página que buscas no existe o fue movida. Explora los servicios, planes y portafolio de Orbecore."
+  noindex={true}
+>
+  <section class="pt-36 pb-28 text-center">
+    <div class="wrap max-w-xl space-y-6">
+      <p class="eyebrow justify-center">{'{ Error 404 }'}</p>
+      <h1 class="display-h1">Página no encontrada</h1>
+      <p class="text-base text-[var(--color-muted)] leading-relaxed">
+        El enlace al que intentaste acceder no existe o cambió de dirección durante nuestra migración a Astro.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3.5 pt-2">
+        <a href="/" class="btn btn-primary">Ir al inicio</a>
+        <a href="/servicios/" class="btn btn-ghost">Servicios</a>
+        <a href="/planes/" class="btn btn-ghost">Planes y precios</a>
+        <a href={SITE.whatsappUrl('404')} target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import logoImg from '@/assets/brand/orbecore-logo.png';
+import { SITE } from '@/data/site';
+import { FOOTER_LINKS } from '@/data/nav';
+---
+
+<footer class="border-t border-[var(--color-line)] bg-[var(--color-bg)] pt-16 pb-28 md:pb-12">
+  <div class="wrap">
+    <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4 pb-14">
+      <div class="space-y-4">
+        <a href="/" class="inline-flex items-center" aria-label="Orbecore — Inicio">
+          <Image src={logoImg} alt="Orbecore" width={112} height={109} class="h-10 w-auto" />
+        </a>
+        <p class="text-sm text-[var(--color-muted)] leading-relaxed max-w-xs">
+          Estudio de desarrollo en Colombia. Creamos tu presencia digital, automatizamos tu operación y medimos el resultado.
+        </p>
+        <p class="text-xs text-[var(--color-muted)]">
+          Atención en Colombia y Estados Unidos.
+        </p>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-brand-soft)] mb-4">
+          Servicios
+        </p>
+        <ul class="space-y-2.5 text-sm">
+          {FOOTER_LINKS.servicios.map((item) => (
+            <li>
+              <a href={item.href} class="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-brand-soft)] mb-4">
+          Orbecore
+        </p>
+        <ul class="space-y-2.5 text-sm">
+          {FOOTER_LINKS.empresa.map((item) => (
+            <li>
+              <a href={item.href} class="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-brand-soft)] mb-4">
+          Contacto directo
+        </p>
+        <ul class="space-y-2.5 text-sm text-[var(--color-muted)]">
+          <li>
+            <a
+              href={SITE.whatsappUrl('footer')}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-[var(--color-text)] transition-colors"
+            >
+              WhatsApp: {SITE.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} class="hover:text-[var(--color-text)] transition-colors">
+              {SITE.email}
+            </a>
+          </li>
+          <li class="text-xs">{SITE.hours}</li>
+        </ul>
+
+        <p class="text-xs font-semibold uppercase tracking-widest text-[var(--color-brand-soft)] mt-6 mb-3">
+          Legal
+        </p>
+        <ul class="space-y-2 text-xs">
+          {FOOTER_LINKS.legal.map((item) => (
+            <li>
+              <a href={item.href} class="text-[var(--color-muted)] hover:text-[var(--color-text)] transition-colors">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="hairline"></div>
+
+    <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--color-muted)]">
+      <p>© 2026 Orbecore. Todos los derechos reservados.</p>
+      <p>Hecho con Astro · Rendimiento sin dependencias pesadas</p>
+    </div>
+  </div>
+</footer>

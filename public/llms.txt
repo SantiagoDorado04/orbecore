@@ -1,0 +1,13 @@
+# Orbecore
+> Estudio de desarrollo de software a medida, sitios web y automatización para empresas en Colombia y USA.
+
+## Páginas principales
+- [Inicio](https://orvatia.github.io/): Propuesta de valor, servicios, proceso, casos reales y diagnóstico.
+- [Servicios](https://orvatia.github.io/servicios/): Sitios web, software a medida, automatización WhatsApp, marketing técnico y ecosistema digital.
+- [Planes y precios](https://orvatia.github.io/planes/): Tarifas transparentes desde $149.900 COP.
+- [Diagnóstico Digital](https://orvatia.github.io/asesoria/): Sesión de 90 min + informe PDF ($290.000 COP, abonable 100% a proyecto ≥ $1.5M).
+- [Portafolio](https://orvatia.github.io/portafolio/): Casos INVENSOFT (SENA), MyBeeWeb (Bee Languages), Universidad Mariana, El Doradal Snacks y CLEAN USA.
+- [Orbecore Control](https://orvatia.github.io/productos/orbecore-control/): Producto SaaS en validación (piloto fundador).
+- [Nosotros](https://orvatia.github.io/nosotros/): Equipo técnico y forma de trabajo.
+- [Blog](https://orvatia.github.io/blog/): Guías prácticas de software, web y automatización para pymes en Colombia.
+- [Contacto](https://orvatia.github.io/contacto/): WhatsApp +57 318 833 2243 · orbecore@gmail.com.

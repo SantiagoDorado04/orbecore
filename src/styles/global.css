@@ -1,0 +1,518 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+/* ==========================================================================
+   ORBECORE — Minimalist Futuristic Design System (Dark + Light Contrast)
+   Dirección: GSAP-inspired editorial + contraste claro/oscuro equilibrado
+   ========================================================================== */
+@theme {
+  --color-bg: #070B16;
+  --color-surface: #0C1222;
+  --color-surface-2: #121A30;
+  --color-line: rgb(255 255 255 / 0.11);
+  --color-line-strong: rgb(255 255 255 / 0.28);
+  --color-text: #EEF2FF;
+  --color-muted: #9AA5BE;
+  --color-brand: #2E78FF;
+  --color-brand-soft: #8CC0FF;
+  --color-brand-dim: rgb(46 120 255 / 0.11);
+  --color-whatsapp: #25D366;
+
+  --font-sans: "Inter Variable", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+
+  --radius-card: 16px;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Light editorial band overrides (WCAG AA/AAA contrast >= 4.5:1 text, >= 3:1 borders) */
+.surface-white,
+.surface-ice {
+  --color-bg: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #F1F5FA;
+  --color-line: rgb(15 23 42 / 0.11);
+  --color-line-strong: rgb(15 23 42 / 0.36);
+  --color-text: #0A1020;
+  --color-muted: #475569;
+  --color-brand-soft: #1755F5;
+  --color-brand-dim: rgb(46 120 255 / 0.08);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: light;
+}
+
+.surface-ice {
+  --color-bg: #F4F7FC;
+  --color-surface: #FFFFFF;
+  --color-surface-2: #EBF1FA;
+}
+
+.surface-dark {
+  --color-bg: #070B16;
+  --color-surface: #0C1222;
+  --color-surface-2: #121A30;
+  --color-line: rgb(255 255 255 / 0.11);
+  --color-line-strong: rgb(255 255 255 / 0.28);
+  --color-text: #EEF2FF;
+  --color-muted: #9AA5BE;
+  --color-brand-soft: #8CC0FF;
+  --color-brand-dim: rgb(46 120 255 / 0.11);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: #070B16;
+    color: #EEF2FF;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #070B16;
+    color: #EEF2FF;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+    color: var(--color-text);
+  }
+
+  :where(a:any-link, button, summary, input, select, textarea):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgb(46 120 255 / 0.3);
+    color: #fff;
+  }
+}
+
+/* Cross-Document View Transitions (MPA progressive enhancement) */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 999;
+  background: var(--color-brand);
+  color: #fff;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 160ms var(--ease-standard);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Layout & Typography */
+.wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+.section-py {
+  padding-block: clamp(72px, 9.5vw, 128px);
+}
+
+.hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--color-line);
+}
+
+.display-h1 {
+  font-size: clamp(2.1rem, 5.6vw, 4.9rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+}
+
+.display-h2 {
+  font-size: clamp(1.6rem, 3.6vw, 3.05rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+
+.display-h3 {
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-brand-soft);
+}
+
+/* Minimalist pill buttons (1px border ghost + single brand accent) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 0.72rem 1.35rem;
+  border-radius: 9999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: normal;
+  transition:
+    background-color 180ms var(--ease-standard),
+    border-color 180ms var(--ease-standard),
+    color 180ms var(--ease-standard),
+    transform 180ms var(--ease-standard);
+}
+@media (min-width: 640px) {
+  .btn {
+    padding: 0.72rem 1.5rem;
+    white-space: nowrap;
+  }
+}
+
+.btn-primary {
+  background: var(--color-brand);
+  border: 1px solid var(--color-brand);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: #1755F5;
+  border-color: #1755F5;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--color-line-strong);
+  color: var(--color-text);
+}
+.btn-ghost:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand-soft);
+}
+
+/* Minimalist hairline card */
+.card-line {
+  min-inline-size: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  transition:
+    border-color 180ms var(--ease-standard),
+    background-color 180ms var(--ease-standard);
+}
+.card-line:hover {
+  border-color: var(--color-line-strong);
+  background: var(--color-surface-2);
+}
+
+/* Bento grid with 1px structural dividers */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-line);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+.bento-item {
+  min-inline-size: 0;
+  background: var(--color-surface);
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  transition: background-color 180ms var(--ease-standard);
+}
+.bento-item:hover {
+  background: var(--color-surface-2);
+}
+
+/* Minimalist CSS device frame for portfolio previews */
+.device-frame {
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+.device-frame-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.device-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-line-strong);
+}
+
+/* Futuristic Software Intro Curtain (Option A: entry & reload, skipped on in-site nav) */
+.intro-curtain {
+  display: none;
+}
+html.has-curtain .intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background-color: #070B16;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgb(46 120 255 / 0.14) 0%, transparent 55%),
+    linear-gradient(to right, rgb(46 120 255 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(46 120 255 / 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  color: #EEF2FF;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms var(--ease-standard);
+  will-change: transform, opacity;
+}
+html.has-curtain .intro-curtain.is-leaving {
+  transform: translate3d(0, -100%, 0);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.has-curtain .intro-curtain {
+    transition: opacity 320ms ease;
+  }
+  html.has-curtain .intro-curtain.is-leaving {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes curtain-sweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes curtain-ring-spin {
+  to { transform: rotate(360deg); }
+}
+html.has-curtain .curtain-bar-fill {
+  transform-origin: left;
+  animation: curtain-sweep 2050ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.has-curtain .curtain-ring {
+    animation: curtain-ring-spin 8s linear infinite;
+  }
+}
+
+/* Scroll-driven entry reveal with graceful fallback */
+@keyframes orbe-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal {
+      animation: orbe-reveal 600ms var(--ease-standard) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity 550ms var(--ease-standard),
+        transform 550ms var(--ease-standard);
+    }
+    .js-ready .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Native <dialog> mobile navigation drawer */
+dialog.nav-drawer {
+  inset: 0 0 0 auto;
+  width: min(22rem, 88dvw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 1.25rem 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  border: 0;
+  border-left: 1px solid rgb(255 255 255 / 0.14);
+  background: #070B16;
+  color: #EEF2FF;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+dialog.nav-drawer:not([open]) {
+  display: none;
+}
+dialog.nav-drawer::backdrop {
+  background: rgb(0 0 0 / 0.72);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.nav-drawer {
+    transition:
+      transform 240ms var(--ease-standard),
+      opacity 240ms var(--ease-standard),
+      display 240ms allow-discrete,
+      overlay 240ms allow-discrete;
+    transform: translateX(0);
+    opacity: 1;
+  }
+  @starting-style {
+    dialog.nav-drawer[open] {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+  }
+}
+
+/* Native <details>/<summary> FAQ accordion */
+details.faq-item {
+  border-bottom: 1px solid var(--color-line);
+}
+details.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding-block: 1.35rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  color: var(--color-text);
+}
+details.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+details.faq-item summary .faq-plus {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line-strong);
+  display: grid;
+  place-items: center;
+  transition: transform 200ms var(--ease-standard), border-color 180ms var(--ease-standard);
+}
+details.faq-item[open] summary .faq-plus {
+  transform: rotate(45deg);
+  border-color: var(--color-brand);
+}
+details.faq-item .faq-body {
+  padding-bottom: 1.35rem;
+  color: var(--color-muted);
+  font-size: 0.96875rem;
+  line-height: 1.7;
+  max-width: 65ch;
+}
+
+/* Prose styling for Blog / Legal / Case detail pages */
+.prose-orbe {
+  color: var(--color-muted);
+  font-size: 1.03125rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.prose-orbe h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-weight: 700;
+  color: var(--color-text);
+}
+.prose-orbe h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+.prose-orbe p + p {
+  margin-top: 1rem;
+}
+.prose-orbe ul,
+.prose-orbe ol {
+  margin-block: 1rem;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.prose-orbe ul { list-style: disc; }
+.prose-orbe ol { list-style: decimal; }
+.prose-orbe strong { color: var(--color-text); font-weight: 600; }
+.prose-orbe a { color: var(--color-brand-soft); text-decoration: underline; text-underline-offset: 3px; }
+.prose-orbe table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 1.5rem;
+  font-size: 0.9rem;
+}
+.prose-orbe th,
+.prose-orbe td {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.prose-orbe th {
+  color: var(--color-text);
+  font-weight: 600;
+  background: var(--color-surface-2);
+}

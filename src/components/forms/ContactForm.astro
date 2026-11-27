@@ -1,0 +1,150 @@
+---
+import { SITE } from '@/data/site';
+
+interface Props {
+  context?: string;
+}
+
+const { context = 'Contacto general' } = Astro.props;
+---
+
+<form id="contact-form" class="card-line p-6 sm:p-8 space-y-5" data-context={context}>
+  <div>
+    <label for="cf-name" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+      Nombre completo <span class="text-[var(--color-brand-soft)]">*</span>
+    </label>
+    <input
+      id="cf-name"
+      name="name"
+      type="text"
+      required
+      autocomplete="name"
+      placeholder="Tu nombre"
+      class="w-full min-h-11 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/60"
+    />
+  </div>
+
+  <div>
+    <label for="cf-whatsapp" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+      WhatsApp de contacto <span class="text-[var(--color-brand-soft)]">*</span>
+    </label>
+    <input
+      id="cf-whatsapp"
+      name="whatsapp"
+      type="tel"
+      required
+      autocomplete="tel"
+      placeholder="+57 300 000 0000"
+      class="w-full min-h-11 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/60"
+    />
+  </div>
+
+  <div>
+    <label for="cf-business" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+      Empresa o tipo de negocio <span class="text-[var(--color-brand-soft)]">*</span>
+    </label>
+    <input
+      id="cf-business"
+      name="business"
+      type="text"
+      required
+      autocomplete="organization"
+      placeholder="Ej. Clínica veterinaria, tienda, academia..."
+      class="w-full min-h-11 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-4 py-2.5 text-base sm:text-sm text-[var(--color-text)] placeholder:text-[var(--color-muted)]/60"
+    />
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label for="cf-need" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+        ¿Qué necesitas? <span class="text-[var(--color-brand-soft)]">*</span>
+      </label>
+      <select
+        id="cf-need"
+        name="need"
+        required
+        class="w-full min-h-11 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-3 py-2.5 text-base sm:text-sm text-[var(--color-text)]"
+      >
+        <option value="Diagnóstico Digital ($290.000)">Diagnóstico Digital ($290.000)</option>
+        <option value="Página Web que Vende">Página Web que Vende</option>
+        <option value="WhatsApp Vende ($149.900)">WhatsApp Vende ($149.900)</option>
+        <option value="Software a Medida / Ecosistema">Software a Medida / Ecosistema</option>
+        <option value="Marketing Técnico / SEO Local">Marketing Técnico / SEO Local</option>
+        <option value="Lista de espera Orbecore Control">Piloto Orbecore Control</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="cf-budget" class="block text-sm font-medium text-[var(--color-text)] mb-1.5">
+        Presupuesto aproximado
+      </label>
+      <select
+        id="cf-budget"
+        name="budget"
+        class="w-full min-h-11 rounded-lg border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-3 py-2.5 text-base sm:text-sm text-[var(--color-text)]"
+      >
+        <option value="Entre $150.000 y $890.000 COP">$150.000 – $890.000 COP</option>
+        <option value="Entre $1.5M y $2.8M COP">$1.5M – $2.8M COP</option>
+        <option value="Entre $2.8M y $6M COP">$2.8M – $6M COP</option>
+        <option value="Más de $6M COP">Más de $6M COP</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Ley 1581 de 2012 Colombia — casilla SIN marcar por defecto -->
+  <div class="flex items-start gap-3 pt-1">
+    <input
+      id="cf-consent"
+      name="consent"
+      type="checkbox"
+      required
+      class="mt-1 h-4 w-4 rounded border-[var(--color-line-strong)] bg-[var(--color-bg)] accent-[var(--color-brand)]"
+    />
+    <label for="cf-consent" class="text-xs text-[var(--color-muted)] leading-relaxed">
+      Autorizo a Orbecore el tratamiento de mis datos personales para responder esta solicitud conforme a la{' '}
+      <a href="/politica-de-privacidad/" class="text-[var(--color-brand-soft)] underline">
+        Política de Privacidad
+      </a>{' '}
+      (Ley 1581 de 2012).
+    </label>
+  </div>
+
+  <button type="submit" class="btn btn-primary w-full justify-center">
+    Enviar por WhatsApp y agendar
+  </button>
+
+  <p class="text-center text-xs text-[var(--color-muted)]">
+    ¿Prefieres escribir directo?{' '}
+    <a
+      href={SITE.whatsappUrl('Contacto directo')}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[var(--color-brand-soft)] underline"
+    >
+      Abre WhatsApp ({SITE.phone})
+    </a>
+  </p>
+</form>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const fd = new FormData(form);
+      const text = [
+        `Hola Orbecore (${form.dataset.context || 'Web'}):`,
+        `• Nombre: ${fd.get('name')}`,
+        `• WhatsApp: ${fd.get('whatsapp')}`,
+        `• Negocio: ${fd.get('business')}`,
+        `• Necesidad: ${fd.get('need')}`,
+        `• Presupuesto: ${fd.get('budget')}`,
+      ].join('\n');
+
+      const waUrl = `https://wa.me/573188332243?text=${encodeURIComponent(text)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      window.location.href = '/gracias/';
+    });
+  }
+</script>
